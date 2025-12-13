@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Регистрация</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {% for field in form %}
+    <div>
+        <label>{{ field.label }}:</label><br>
+        {{ field }}
+        {% if field.errors %}
+        <div>
+            {% for error in field.errors %}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+<div>
+<p>
+
+</p>
+</div>
+
+    <button class="w-10 btn btn-dark" type="submit">Зарегистрироваться</button>
+</form>
+<p></p>
+<p>Уже есть аккаунт? <a href="{% url 'login' %}">Войдите здесь</a></p>
+{% endblock %}

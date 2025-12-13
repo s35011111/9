@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}Сообщения{% endblock %}
+{% block content %}
+<h1>Сообщения</h1>
+{% if not messages%} Здесь ничего нет
+{%else%}<ul>
+{% for i in messages %}
+<div> <li>  {{i.topic}} > {{i.content|truncatewords:20}} > {{i.created_at|date:"Y-m-d"}}
+<a class="btn btn-light btn-sm" href="{%url 'message_update' i.pk%}">Изменить</a>
+<a class="btn btn-light btn-sm" href="{%url 'message_delete' i.pk%}">Удалить</a></li>
+</div>{% endfor %}</ul>{%endif%}
+    <a class="btn btn-outline-secondary" href="{%url 'dashboard' %}">Назад</a>
+
+{% endblock %}

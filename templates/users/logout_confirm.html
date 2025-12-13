@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 50px auto; text-align: center;">
+    <h2>Выйти</h2>
+    <p>Вы уверены что хотите выйти?</p>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" style="
+            background-color: #000000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 2px;
+            cursor: pointer;
+            margin-right: 10px;
+        ">Выйти</button>
+
+        <a href="{% url 'dashboard' %}" style="
+            background-color: #000000;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 2px;
+            text-decoration: none;
+            display: inline-block;
+        ">Отмена</a>
+    </form>
+</div>
+{% endblock %}
