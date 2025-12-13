@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Панель управления</h1>
+
+<p></p>
+
+
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-dark bg-light mb-3">
+
+
+            <div class="card-body">
+                <div ><h2>{{mail_lists_count }} </h2><span class="badge bg-dark">/рассылок</span></div>
+                <div ><h2>{{mailing_sendings }} </h2><span class="badge bg-dark">/только отослано</span></div>
+
+
+
+
+                <h5 class="card-title">
+                <p class="card-text">Рассылки</p></h5>
+                <div class="col-md-6">
+                     <div class="d-grid gap-2">
+                     <a href="{% url 'mail_list' %}" class="btn btn-dark btn-lg">
+                     Список рассылок
+                     </a>
+                     <a href="{% url 'mail_list_create' %}" class="btn btn-dark btn-lg">
+                     Создать
+                     </a>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="col-md-4">
+        </div>
+
+
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-dark mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ messages_count }}</h5>
+                <p class="card-text">Сообщения</p>
+                <a href="{% url 'message_list' %}" class="btn btn-light">Список сообщений</a>
+                <a href="{% url 'message_create' %}" class="btn btn-light">Создать</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-dark mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ receivers_count }}</h5>
+                <p class="card-text">Получатели</p>
+                <a href="{% url 'receiver_list' %}" class="btn btn-light">Список получателей</a>
+                <a href="{% url 'receiver_create' %}" class="btn btn-light">Создать</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}Получатели{% endblock %}
+{% block content %}<h1>Получатели</h1>
+{% if not receivers%} Здесь ничего нет
+{%else%}<ul>
+{% for receiver in receivers %}
+<div><li>   {{receiver.name}} > {{receiver.email}}
+<a class="btn btn-light btn-sm" href="{%url 'receiver_update' receiver.pk%}">Изменить</a>
+<a class="btn btn-light btn-sm" href="{%url 'receiver_delete' receiver.pk%}">Удалить</a>
+</li></div>
+{% endfor %}</ul>
+{%endif%}
+    <a class="btn btn-outline-secondary" href="{%url 'dashboard' %}">Назад</a>
+
+{% endblock %}
+
+

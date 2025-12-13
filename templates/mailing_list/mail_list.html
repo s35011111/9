@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Рассылки{% endblock %}
+{% block content %}
+<h1>Рассылки</h1>
+{% if not mail_list%} Здесь ничего нет
+{%else%}<ul>
+{% for m in mail_list %}
+<div ><li>   {{m.name}} > {{m.message.topic}}
+<a class="btn btn-light btn-sm" href="{%url 'mail_list_detail' m.pk%}">Подробности</a>
+<a class="btn btn-light btn-sm" href="{%url 'mail_list_update' m.pk%}">Изменить</a>
+<a class="btn btn-light btn-sm" href="{%url 'mail_list_delete' m.pk%}">Удалить</a></li>
+</div>
+{% endfor %}</ul>
+{%endif%}
+
+    <a class="btn btn-outline-secondary" href="{%url 'dashboard' %}">Назад</a>
+
+
+{% endblock %}

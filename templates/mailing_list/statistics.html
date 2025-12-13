@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Статистика</h1>
+<ul><div>
+    <li>  Успешно послано:  {{mail_lists_count}}</li>
+    <li>  Послано, но бесуспешно:  {{mail_lists_failure}}</li>
+    <li>  Количество сообщений:  {{messages_count}} </li>
+
+</div></ul>
+    <a class="btn btn-outline-secondary" href="{%url 'dashboard' %}">Назад</a>
+
+
+
+
+{% endblock %}
