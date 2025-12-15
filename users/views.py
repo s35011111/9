@@ -5,6 +5,7 @@ from django.views.generic import CreateView, TemplateView
 from django.urls import reverse_lazy
 from django.contrib.auth import login, logout
 from .forms import CustomUserCreationForm
+from .models import CustomUser
 
 
 class RegisterView(CreateView):
@@ -17,8 +18,11 @@ class RegisterView(CreateView):
         login(self.request, self.object)
         return response
 
+
 class LogoutConfirmView(LoginRequiredMixin, TemplateView):
     template_name = 'users/logout_confirm.html'
+
+
 def logout_view(request):
     if request.method == 'POST':
         logout(request)

@@ -8,7 +8,7 @@ urlpatterns = [
 
     path('receivers/', cache_page(60*15)(views.ReceiverListView.as_view()), name='receiver_list'),
     path('receivers/create/', views.ReceiverCreateView.as_view(), name='receiver_create'),
-   path('receivers/<int:pk>/edit/', views.ReceiverUpdateView.as_view(), name='receiver_update'),
+    path('receivers/<int:pk>/edit/', views.ReceiverUpdateView.as_view(), name='receiver_update'),
     path('receivers/<int:pk>/delete/', views.ReceiverDeleteView.as_view(), name='receiver_delete'),
 
     path('messages/', cache_page(60*15)(views.MessageListView.as_view()), name='message_list'),
@@ -23,5 +23,5 @@ urlpatterns = [
     path('mail_list/<int:pk>/delete/', views.MailingListDeleteView.as_view(), name='mail_list_delete'),
     path('mail-list/<int:pk>/send/',  views.SendMailingView.as_view(), name='send_mail'),
 
-    path('statistics/',cache_page(60*15)(views.StatisticsView.as_view()),name='statistics'),
+    path('statistics/', cache_page(60*15)(views.StatisticsView.as_view()), name='statistics'),
 ]
